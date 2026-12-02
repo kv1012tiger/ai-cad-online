@@ -603,7 +603,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .lk small{display:block;font-size:13px;color:var(--muted);line-height:1.45}
 
 /* ===== 最終召喚 ===== */
-.launch{padding:48px 0 150px;text-align:center;overflow:hidden}
+.launch{padding:48px 0 60px;text-align:center;overflow:hidden}
 .launch-planet{position:absolute;left:50%;bottom:-70vw;width:130vw;max-width:1700px;aspect-ratio:1/1;transform:translateX(-50%);border-radius:50%;z-index:-1;
   background:radial-gradient(circle at 50% 0%,#ffffff 0%,#dce7f6 6%,#7f9cc6 17%,#18305a 36%);
   box-shadow:0 -6px 24px rgba(220,235,255,.6),0 -30px 120px rgba(160,200,255,.3),inset 0 10px 30px rgba(255,255,255,.5)}
@@ -615,6 +615,10 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .launch .btn-ghost:hover{background:rgba(16,38,78,.9)}
 .launch .intro-kb{background:rgba(9,24,52,.82)}
 .launch .intro-kb:hover{background:rgba(16,38,78,.9)}
+.launch .kb-real{position:relative}
+.full-tag{position:absolute;z-index:2;top:-12px;right:22px;pointer-events:none;font-style:normal;font-size:13px;font-weight:900;line-height:1;padding:6px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#ff6b7a,#d4203a);box-shadow:0 4px 12px rgba(220,38,58,.5);letter-spacing:.04em}
+.launch .kb-island{margin-top:16px}
+.launch .kb-island .intro-kb{border-color:#5ee7ff;box-shadow:0 0 22px rgba(94,231,255,.35)}
 .foot{padding:30px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center;background:rgba(6,16,34,.92)}
 .foot a{color:var(--muted)}
 .foot p{margin:4px 0}
@@ -875,7 +879,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <a class="nl" href="#prep">課前準備</a>
       <a class="nl" href="#final-mission">結業任務</a>
       <a class="nl" href="#captain">講師介紹</a>
-      <a class="nl real" href="https://kv1012tiger.github.io/ai-course/">🏫 實體課程</a>
+      <a class="nl real" href="https://kv1012tiger.github.io/ai-course/">🏫 實體課已額滿</a>
       <a class="nl dl" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載 PDF</a>
       <a class="btn btn-primary btn-sm" href="#offer">立即報名</a>
     </nav>
@@ -1177,7 +1181,8 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <a class="btn btn-ghost" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載課程大綱 PDF</a>
       <a class="btn btn-ghost" href="AI幫你做_課前準備.pdf" data-dl="prep">⬇ 下載課前準備 PDF</a>
     </div>
-    <div class="kb-go"><a class="btn intro-kb" href="https://kv1012tiger.github.io/ai-course/"><span>🏫 想現場跟著做？</span><small>看蘋果爸「AI 幫你做什麼」實體課程</small></a></div>
+    <div class="kb-go kb-real"><em class="full-tag">實體課已額滿</em><a class="btn intro-kb" href="https://kv1012tiger.github.io/ai-course/"><span>🏫 想現場跟著做？</span><small>看蘋果爸「AI 幫你做什麼」實體課程</small></a></div>
+    <div class="kb-go kb-island"><a class="btn intro-kb" href="https://kv1012tiger.github.io/autocad-tw-island/" target="_blank" rel="noopener"><span>🏝️ 歡迎光臨 論壇資源島</span></a></div>
   </div>
 </section>
 </main>
