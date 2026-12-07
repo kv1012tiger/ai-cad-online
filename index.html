@@ -612,6 +612,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .launch h2{font-size:clamp(32px,5.4vw,60px)}
 .launch h2 .grad-fire{filter:drop-shadow(0 2px 0 rgba(7,20,40,.95)) drop-shadow(0 0 10px rgba(7,20,40,.9))}
 .launch .lead{margin:0 auto 32px}
+.launch .lead span{display:inline-block}
 .launch .cta-row{justify-content:center}
 .launch .btn-ghost{background:rgba(9,24,52,.82)}
 .launch .btn-ghost:hover{background:rgba(16,38,78,.9)}
@@ -676,6 +677,8 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .xcount .cd b{display:block;font-size:40px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 16px rgba(255,214,140,.6)}
 .xcount .cd small{font-size:14px;color:var(--muted)}
 .xcount p{margin:6px 0 0;color:var(--ink);font-size:15px}
+.xcount .open{font-weight:900;color:var(--gold);font-size:16px}
+.xcount .open span{display:inline-block}
 .xcount.ended .cd{display:none}
 .xposter{display:block;width:100%;margin:22px auto 0;max-width:620px;padding:14px;cursor:zoom-in}
 .xposter img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
@@ -695,6 +698,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
   .xcount .cd b{font-size:30px}
   .joinflow{grid-template-columns:1fr 1fr;row-gap:24px}
   .xcd{font-size:14px;gap:4px 8px;padding:8px 12px}
+  .xcd .t{flex-basis:100%}
   .xcd .u b{font-size:18px;min-width:1.3em}
   .xcd .u small{font-size:12px}
 }
@@ -910,9 +914,9 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <div class="price-line">
         <s>原價 NT$3,600</s>
         <span class="big"><span class="xm">耶誕優惠 </span>NT$2,400<small>起</small></span>
-        <span class="meta">線上課程・隨時開始</span>
+        <span class="meta">線上課程・2027 年 1 月初開課</span>
       </div>
-      <div class="xcd" data-cd><span class="t">🎄 耶誕優惠倒數</span><span class="u"><b data-d>--</b><small>天</small></span><span class="u"><b data-h>--</b><small>時</small></span><span class="u"><b data-m>--</b><small>分</small></span><span class="u"><b data-s>--</b><small>秒</small></span></div>
+      <div class="xcd" data-cd><span class="t">🎄 聖誕優惠預購倒數</span><span class="u"><b data-d>--</b><small>天</small></span><span class="u"><b data-h>--</b><small>時</small></span><span class="u"><b data-m>--</b><small>分</small></span><span class="u"><b data-s>--</b><small>秒</small></span></div>
       <div class="cta-row">
         <a class="btn btn-primary" href="#offer">選擇方案報名 →</a>
         <a class="btn btn-explore" href="#galaxy">🏝️ 探索課程群島</a>
@@ -923,7 +927,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <div class="stats">
         <div class="stat"><b>無限期</b><span>觀看期限</span></div>
         <div class="stat"><b class="grad-fire">6＋3</b><span>範本＋加碼附錄</span></div>
-        <div class="stat"><b>隨時</b><span>在家開始上課</span></div>
+        <div class="stat"><b>1 月初</b><span>2027 年開課</span></div>
         <div class="stat"><b>Windows</b><span>系統授課</span></div>
       </div>
     </div>
@@ -990,9 +994,10 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <p class="lead">兩種方案課程內容相同，都含 6 個範本＋3 個附錄，觀看期限無限制。</p>
     </div>
     <div class="card xcount reveal" data-cd>
-      <h3 class="t">🎄 耶誕優惠倒數</h3>
+      <h3 class="t">🎄 聖誕優惠預購倒數</h3>
       <div class="cd"><div><b data-d>--</b><small>天</small></div><div><b data-h>--</b><small>時</small></div><div><b data-m>--</b><small>分</small></div><div><b data-s>--</b><small>秒</small></div></div>
       <p class="p">優惠至 2026/12/31 23:59（台灣時間）</p>
+      <p class="open"><span>預購課程，2027 年 1 月初開課，</span><span>開課前會提前通知大家</span></p>
     </div>
     <div class="plans">
       <article class="card plan reveal" style="--bar:linear-gradient(90deg,#3ddc84,#1d7a4a)">
@@ -1026,7 +1031,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <li class="card reveal"><span>🎁</span>選擇方案<small>2,400 或 3,600</small></li>
       <li class="card reveal"><span>💳</span>線上付款<small>另開 1shop 付款頁</small></li>
       <li class="card reveal"><span>💬</span>LINE@ 回報<small>告知姓名與論壇會員名稱</small></li>
-      <li class="card reveal"><span>🎄</span>開始上課<small>觀看期限無限制</small></li>
+      <li class="card reveal"><span>🎄</span>1 月初開課<small>開課前會提前通知</small></li>
     </ol>
     <div class="join-cta reveal">
       <a class="btn btn-line" href="https://lin.ee/4xw8yKI" target="_blank" rel="noopener">💬 LINE@ 回報／詢問 ↗</a>
@@ -1173,7 +1178,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
   <div class="wrap reveal">
     <span class="eyebrow">Merry Christmas · 準備出發</span>
     <h2>讓 AI，<span class="grad-fire">幫上你的 CAD 工作。</span></h2>
-    <p class="lead">選好方案，就能線上報名及付費，在家馬上開始上課。</p>
+    <p class="lead"><span>選好方案，線上預購付款，</span><span>2027 年 1 月初開課，會提前通知大家。</span></p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#offer">查看方案，立即報名 🎁</a>
       <a class="btn btn-ghost" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載課程大綱 PDF</a>
