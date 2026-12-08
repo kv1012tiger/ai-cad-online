@@ -911,6 +911,13 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-pg button:disabled{opacity:.4;cursor:default}
 .rv-pg span{color:var(--muted)}
 .rv-alt{margin-top:10px;text-align:center}
+.rv-sk i{display:block;height:16px;margin:10px 0;border-radius:8px;background:rgba(170,195,240,.2);animation:rvsk 1.3s ease-in-out infinite alternate}
+.rv-sk i.n{width:84px;height:46px;margin:0 auto 12px}
+.rv-sk i.c{width:42px;height:42px;margin:0;border-radius:50%}
+.rv-avg .rv-sk i{margin-left:auto;margin-right:auto}
+.rv-dist .rv-sk{display:block}
+.rv-dist .rv-sk i{height:10px}
+@keyframes rvsk{to{opacity:.35}}
 .rv-ov{position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.76);display:flex;align-items:center;justify-content:center;padding:20px}
 .rv-ov[hidden]{display:none}
 .rv-box{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:26px 24px 22px;background:#0e2246}
@@ -1286,12 +1293,12 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
     <h2>上過課的學員，<span class="grad">怎麼說</span></h2>
     <p class="lead">實體課與線上課學員都可以評分、留言、附上圖片，蘋果爸會在這裡回覆。</p>
     <div class="card rv-sum">
-      <div class="rv-avg" id="rvAvg"><b class="none">讀取中…</b></div>
-      <div class="rv-dist" id="rvDist"></div>
+      <div class="rv-avg" id="rvAvg"><div class="rv-sk" aria-hidden="true"><i class="n"></i><i style="width:100px"></i></div></div>
+      <div class="rv-dist" id="rvDist"><div class="rv-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
       <div class="rv-go"><button class="btn btn-primary" id="rvNew" type="button">✍️ 我要評價</button><small id="rvHint">第一次需輸入學員碼</small></div>
     </div>
     <p class="rv-me" id="rvMe" hidden></p>
-    <div class="rv-list" id="rvList" aria-live="polite"><div class="card rv-msg">評價讀取中…</div></div>
+    <div class="rv-list" id="rvList" aria-live="polite"><div class="card rv-it rv-sk" aria-hidden="true"><div class="rv-hd"><i class="c"></i><i style="width:130px"></i></div><i style="width:110px"></i><i style="width:78%"></i></div><div class="card rv-it rv-sk" aria-hidden="true"><div class="rv-hd"><i class="c"></i><i style="width:130px"></i></div><i style="width:110px"></i><i style="width:56%"></i></div></div>
     <div class="rv-foot"><nav class="rv-pg" id="rvPg" aria-label="評價分頁" hidden></nav><button class="rv-tx" id="rvTeacher" type="button">講師登入</button></div>
   </div>
 </section>
@@ -2089,7 +2096,10 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&am
 function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return [].map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
 var tok='';try{tok=localStorage.getItem(TK)||''}catch(e){}
 function needTok(){if(!/^[0-9a-f]{64}$/.test(tok)){tok=rnd(32);try{localStorage.setItem(TK,tok)}catch(e){}}}
-var D=null,page=0,tt;
+var D=null,page=0,ver=0,LK='aco-rv-list',tt;
+/* 先顯示這台裝置上次看到的評價，再換成最新的 */
+function keepList(){try{var s=JSON.stringify(D);if(s.length<400000)localStorage.setItem(LK,s);else localStorage.removeItem(LK)}catch(e){}}
+function oldList(){try{var o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&Array.isArray(o.items)&&Array.isArray(o.dist)){if(!tok)o.me=null;D=o;render()}}catch(e){D=null}}
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
 var ERR={code:'學員碼不正確，請再確認一次。',pass:'講師碼不正確，請再確認一次。',name:'名稱請填 2 到 16 個字。',reserved:'這個名稱保留給講師，請換一個。',
   locked:'輸入錯誤太多次，請約 15 分鐘後再試。',setup:'後台還沒設定完成，請稍後再試。',login:'這台裝置還沒驗證，請先輸入學員碼。',isteacher:'這台裝置目前是講師身分，請先登出。',
@@ -2106,7 +2116,7 @@ function call(q){
   }
   return once().then(function(j){return !j.ok&&(j.err==='net'||j.err==='busy')?wait(1500).then(once):j});
 }
-function act(q){return call(q).then(function(j){if(j.ok&&j.items){D=j;render()}return j})}
+function act(q){return call(q).then(function(j){if(j.ok&&j.items){ver++;D=j;render();keepList()}return j})}
 
 /* ---------- 列表 ---------- */
 function stars(n){var r=Math.round(n);return '<span class="rv-st" role="img" aria-label="'+n+' 顆星"><i>'+'★'.repeat(r)+'</i>'+'★'.repeat(5-r)+'</span>'}
@@ -2153,8 +2163,10 @@ function render(){
   watchImgs();
 }
 function load(){
+  var v0=ver;
   return call({a:'list'}).then(function(j){
-    if(j.ok){D=j;render();return true}
+    if(ver!==v0)return true; /* 等待時已經有更新的結果 */
+    if(j.ok){if(JSON.stringify(j)!==JSON.stringify(D)){D=j;render();keepList()}return true}
     if(!D){$('rvAvg').innerHTML='<b class="none">暫時讀不到</b>';$('rvList').innerHTML='<div class="card rv-msg">評價暫時讀不到。<button class="rv-tx" type="button" id="rvRetry">再試一次</button></div>'}
     return false;
   });
@@ -2294,8 +2306,8 @@ document.addEventListener('keydown',function(e){
   if(e.key==='Tab'){var fs=[].filter.call(box.querySelectorAll('button,input,textarea'),function(x){return !x.disabled&&x.offsetParent});if(!fs.length)return;
     if(e.shiftKey&&document.activeElement===fs[0]){e.preventDefault();fs[fs.length-1].focus()}else if(!e.shiftKey&&document.activeElement===fs[fs.length-1]){e.preventDefault();fs[0].focus()}}
 });
-/* 快捲到這一區才讀資料，不拖慢開頁 */
-if('IntersectionObserver' in window){var lo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){lo.disconnect();load()}},{rootMargin:'1500px'});lo.observe($('reviews'))}else load();
+/* 一開頁就在背景先讀，捲到時通常已經讀好 */
+oldList();load();
 })();
 </script>
 </body>
