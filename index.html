@@ -873,7 +873,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-me{margin:0 0 16px;font-size:15px;color:var(--muted)}
 .rv-me b{color:#fff}
 .rv-tx{border:0;background:none;padding:6px 8px;color:var(--gold);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.rv-list{display:grid;gap:14px}
+.rv-list{display:grid;gap:14px;scroll-margin-top:16px}
 .rv-it{padding:20px 24px;min-width:0}
 .rv-hd{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .rv-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;color:#10203f;background:#bcd4ff}
@@ -903,6 +903,14 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-off{opacity:.6}
 .rv-msg{padding:28px 20px;text-align:center;color:var(--muted);font-size:16px}
 .rv-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+.rv-pg{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.rv-pg[hidden]{display:none}
+.rv-pg button{min-width:44px;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(12,30,62,.85);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.rv-pg button:hover{background:rgba(255,255,255,.16)}
+.rv-pg button[aria-current]{border-color:var(--gold);background:var(--gold);color:#2a1a00}
+.rv-pg button:disabled{opacity:.4;cursor:default}
+.rv-pg span{color:var(--muted)}
+.rv-alt{margin-top:10px;text-align:center}
 .rv-ov{position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.76);display:flex;align-items:center;justify-content:center;padding:20px}
 .rv-ov[hidden]{display:none}
 .rv-box{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:26px 24px 22px;background:#0e2246}
@@ -936,12 +944,17 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
   .rv-st{font-size:17px;letter-spacing:1px}
   .rv-go{grid-column:1/-1}
   .rv-go .btn{width:100%}
+  .rv-list{scroll-margin-top:56px}
+  .rv-pg{gap:6px}
+  .rv-pg button{min-width:42px;padding:0 9px;font-size:15px}
   .rv-it{padding:16px}
   .rv-txt{font-size:16px}
   .rv-re{padding-left:10px}
   .rv-im{width:calc(50% - 5px);height:auto;aspect-ratio:1/1}
 }
 @media (max-width:640px){
+  .rv-pg{width:100%}
+  .rv-pg button:first-child,.rv-pg button:last-child{order:1;flex:0 0 calc(50% - 3px)}
   .rv-ov:not(.rv-view){align-items:flex-end;padding:0}
   .rv-box{max-width:none;max-height:94dvh;border-radius:22px 22px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
 }
@@ -1279,7 +1292,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
     </div>
     <p class="rv-me" id="rvMe" hidden></p>
     <div class="rv-list" id="rvList" aria-live="polite"><div class="card rv-msg">評價讀取中…</div></div>
-    <div class="rv-foot"><button class="btn btn-ghost" id="rvMore" type="button" hidden>看更多評價</button><button class="rv-tx" id="rvTeacher" type="button">講師登入</button></div>
+    <div class="rv-foot"><nav class="rv-pg" id="rvPg" aria-label="評價分頁" hidden></nav><button class="rv-tx" id="rvTeacher" type="button">講師登入</button></div>
   </div>
 </section>
 
@@ -2070,13 +2083,13 @@ zoom.addEventListener('click',function(e){if(e.target===zoom)zoom.close()});
 /* 學員評價：資料在獨立的 Google 後台；學員碼與講師碼都由後台驗證，網頁裡沒有 */
 (function(){
 'use strict';
-var API='https://script.google.com/macros/s/AKfycbxz8EHd5pC9i0iUh4ExszTna5RaXkER5Qxq3fux7EZJWmPUm2ftzSwJL4Yyg_pMgY4O/exec',TK='aco-rv-tok',IMG_N=4,IMG_MAX=400000,PAGE=10;
+var API='https://script.google.com/macros/s/AKfycbxz8EHd5pC9i0iUh4ExszTna5RaXkER5Qxq3fux7EZJWmPUm2ftzSwJL4Yyg_pMgY4O/exec',TK='aco-rv-tok',IMG_N=4,IMG_MAX=400000,PAGE=5;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return [].map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
 var tok='';try{tok=localStorage.getItem(TK)||''}catch(e){}
 function needTok(){if(!/^[0-9a-f]{64}$/.test(tok)){tok=rnd(32);try{localStorage.setItem(TK,tok)}catch(e){}}}
-var D=null,shown=PAGE,tt;
+var D=null,page=0,tt;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
 var ERR={code:'學員碼不正確，請再確認一次。',pass:'講師碼不正確，請再確認一次。',name:'名稱請填 2 到 16 個字。',reserved:'這個名稱保留給講師，請換一個。',
   locked:'輸入錯誤太多次，請約 15 分鐘後再試。',setup:'後台還沒設定完成，請稍後再試。',login:'這台裝置還沒驗證，請先輸入學員碼。',isteacher:'這台裝置目前是講師身分，請先登出。',
@@ -2116,16 +2129,27 @@ function item(v,re){
   if(v.re&&v.re.length)h+='<div class="rv-re">'+v.re.map(function(r){return item(r,true)}).join('')+'</div>';
   return h+'</article>';
 }
+/* 每頁 5 篇；頁數多時只列頭尾與目前頁附近 */
+function pager(n){
+  var h='<button type="button" data-p="'+(page-1)+'"'+(page?'':' disabled')+'>上一頁</button>',gap=false;
+  for(var i=0;i<n;i++){
+    if(i===0||i===n-1||Math.abs(i-page)<=1){h+='<button type="button" data-p="'+i+'" aria-label="第 '+(i+1)+' 頁"'+(i===page?' aria-current="page"':'')+'>'+(i+1)+'</button>';gap=false}
+    else if(!gap){h+='<span>…</span>';gap=true}
+  }
+  $('rvPg').innerHTML=h+'<button type="button" data-p="'+(page+1)+'"'+(page<n-1?'':' disabled')+'>下一頁</button>';
+  $('rvPg').hidden=n<2;
+}
+function goPage(p){page=p;render();$('rvList').scrollIntoView({block:'start'});var c=$('rvPg').querySelector('[aria-current]');if(c)c.focus({preventScroll:true})}
 function render(){
-  var me=D.me;
+  var me=D.me,pages=Math.ceil(D.items.length/PAGE);page=Math.max(0,Math.min(page,pages-1));
   $('rvAvg').innerHTML=D.n?'<b>'+D.avg.toFixed(1)+'</b>'+'<span class="rv-st avg" aria-hidden="true" style="--p:'+D.avg*20+'%">★★★★★</span><small>'+D.n+' 人評分</small>':'<b class="none">尚無評分</b>'+stars(0);
   $('rvDist').innerHTML=[5,4,3,2,1].map(function(s){var c=D.dist[s-1];return '<div>'+s+' 星<span><i style="width:'+(D.n?c/D.n*100:0)+'%"></i></span><em>'+c+'</em></div>'}).join('');
   $('rvNew').textContent=me&&(me.th||me.rated)?'✍️ 我要留言':'✍️ 我要評價';
   $('rvHint').hidden=!!me;$('rvTeacher').hidden=!!me;
   $('rvMe').hidden=!me;
   if(me)$('rvMe').innerHTML='目前身分：<b>'+esc(me.name)+'</b>（'+(me.th?'講師':esc(me.kind))+'）<button class="rv-tx" type="button" id="rvOut">登出</button>';
-  $('rvList').innerHTML=D.items.length?D.items.slice(0,shown).map(function(v){return item(v,false)}).join(''):'<div class="card rv-msg">還沒有評價，歡迎留下第一則！</div>';
-  $('rvMore').hidden=D.items.length<=shown;
+  $('rvList').innerHTML=D.items.length?D.items.slice(page*PAGE,page*PAGE+PAGE).map(function(v){return item(v,false)}).join(''):'<div class="card rv-msg">還沒有評價，歡迎留下第一則！</div>';
+  pager(pages);
   watchImgs();
 }
 function load(){
@@ -2190,7 +2214,7 @@ function submit(form,label,run){
   });
 }
 function joinBox(next){
-  open('<h3 id="rvT">輸入學員碼</h3><p>學員碼由蘋果爸提供，實體課與線上課不同。這台裝置只需要輸入一次。</p><form><label class="rv-f"><span>學員碼</span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required></label><label class="rv-f"><span>顯示名稱（會公開，可用暱稱）</span><input name="nm" autocomplete="nickname" minlength="2" maxlength="16" required></label><p>之後要編輯自己的留言，請用同一台裝置的同一個瀏覽器。</p><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-primary" type="submit">確認</button></div></form>');
+  open('<h3 id="rvT">輸入學員碼</h3><p>學員碼由蘋果爸提供，實體課與線上課不同。這台裝置只需要輸入一次。</p><form><label class="rv-f"><span>學員碼</span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required></label><label class="rv-f"><span>顯示名稱（會公開，可用暱稱）</span><input name="nm" autocomplete="nickname" minlength="2" maxlength="16" required></label><p>之後要編輯自己的留言，請用同一台裝置的同一個瀏覽器。</p><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-primary" type="submit">確認</button></div></form><div class="rv-alt"><button class="rv-tx" type="button" data-th>我是講師，按這裡登入</button></div>');
   var f=box.querySelector('form');f.code.focus();
   submit(f,'確認',function(){needTok();return act({a:'join',code:f.code.value,name:f.nm.value}).then(function(j){if(j.ok){sending=false;close(true);toast('驗證完成，歡迎 '+j.me.name);if(next)next()}return j})});
 }
@@ -2231,7 +2255,7 @@ function writeBox(o){
       var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};
       q.text=f.tx.value;q.star=star;q.imgs=add;
       return act(q).then(function(j){
-        if(j.ok){sending=false;close(true);toast(v?'已儲存':'已發表，謝謝你！')}
+        if(j.ok){sending=false;close(true);toast(v?'已儲存':'已發表，謝謝你！');if(!v&&!o.up&&page)goPage(0)}
         else if(j.err==='login'){D.me=null;render()}
         return j;
       });
@@ -2244,7 +2268,7 @@ function withMe(fn){if(!D){load().then(function(ok){if(ok)withMe(fn);else toast(
 /* ---------- 操作 ---------- */
 $('rvNew').addEventListener('click',function(){withMe(function(){writeBox({})})});
 $('rvTeacher').addEventListener('click',teacherBox);
-$('rvMore').addEventListener('click',function(){shown+=PAGE;render()});
+$('rvPg').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b&&!b.disabled&&!b.hasAttribute('aria-current'))goPage(+b.dataset.p)});
 $('rvMe').addEventListener('click',function(e){
   if(e.target.id!=='rvOut'||!confirm('確定要登出這台裝置嗎？再次使用需要重新輸入'+(D.me.th?'講師碼':'學員碼')+'。'))return;
   e.target.disabled=true;act({a:'logout'}).then(function(j){toast(j.ok?'已登出':msg(j.err));if(!j.ok)render()});
@@ -2261,7 +2285,7 @@ $('rvList').addEventListener('click',function(e){
   else if(a==='hide')go({a:'hide',id:id,on:!v.hid},v.hid?'已取消隱藏':'已隱藏');
   else if(a==='del'&&confirm('確定要刪除這則'+(v.re?(v.re.length?'留言嗎？底下的回覆也會一起消失。':'留言嗎？'):'回覆嗎？')))go({a:'del',id:id},'已刪除');
 });
-box.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+box.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close();else if(e.target.closest('[data-th]')&&!sending)teacherBox()});
 view.addEventListener('click',function(){view.hidden=true});
 document.addEventListener('keydown',function(e){
   if(!view.hidden){if(e.key==='Escape')view.hidden=true;return}
