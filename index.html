@@ -854,6 +854,97 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html{scroll-behavior:auto}
 }
+/* ===== 學員評價 ===== */
+.rv-sum{display:grid;grid-template-columns:auto 1fr auto;gap:22px 34px;align-items:center;padding:24px 28px;margin:24px 0 18px}
+.rv-avg{text-align:center;min-width:130px}
+.rv-avg b{display:block;font-size:52px;font-weight:900;line-height:1.1;color:var(--gold)}
+.rv-avg b.none{font-size:22px;line-height:1.6;color:var(--ink)}
+.rv-avg small{display:block;font-size:15px;color:var(--muted)}
+.rv-st{display:inline-block;font-size:20px;letter-spacing:2px;line-height:1.3;color:rgba(255,255,255,.28);white-space:nowrap}
+.rv-st.avg{letter-spacing:0;background:linear-gradient(90deg,var(--gold) var(--p),rgba(255,255,255,.28) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv-st i{font-style:normal;color:var(--gold)}
+.rv-dist{display:grid;gap:5px;max-width:420px;width:100%}
+.rv-dist div{display:grid;grid-template-columns:44px 1fr 34px;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.rv-dist span{height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.rv-dist span i{display:block;height:100%;border-radius:8px;background:var(--gold)}
+.rv-dist em{font-style:normal;text-align:right}
+.rv-go{display:grid;gap:8px;justify-items:center}
+.rv-go small{font-size:13.5px;color:var(--muted)}
+.rv-me{margin:0 0 16px;font-size:15px;color:var(--muted)}
+.rv-me b{color:#fff}
+.rv-tx{border:0;background:none;padding:6px 8px;color:var(--gold);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rv-list{display:grid;gap:14px}
+.rv-it{padding:20px 24px;min-width:0}
+.rv-hd{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.rv-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:900;color:#10203f;background:#bcd4ff}
+.rv-av.th{background:var(--gold)}
+.rv-hd b{font-size:18px;overflow-wrap:anywhere}
+.rv-tag{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid rgba(155,240,107,.5);color:var(--cyan)}
+.rv-tag.real{border-color:rgba(255,176,156,.6);color:#ffc2b3}
+.rv-tag.th{border-color:var(--gold);background:var(--gold);color:#2a1a00}
+.rv-tag.hid{border-color:#ff8a98;color:#ffb3bc}
+.rv-hd time{font-size:13.5px;color:var(--muted)}
+.rv-it>.rv-st{margin-top:8px}
+.rv-txt{margin:8px 0 0;font-size:17px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.rv-imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.rv-im{width:132px;height:132px;padding:0;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);overflow:hidden;cursor:zoom-in;font-size:13px;color:var(--muted)}
+.rv-im img{width:100%;height:100%;object-fit:cover}
+.rv-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rv-act button,.rv-act span{min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:var(--ink);font-size:14.5px;font-weight:700;line-height:1.6}
+.rv-act button{cursor:pointer}
+.rv-act button:hover{background:rgba(255,255,255,.13)}
+.rv-act button.on{border-color:var(--gold);background:rgba(255,209,102,.2);color:var(--gold)}
+.rv-act button:disabled{opacity:.5;cursor:default}
+.rv-re{display:grid;gap:12px;margin-top:16px;padding-left:18px;border-left:3px solid rgba(255,209,102,.35)}
+.rv-re .rv-it{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.rv-re .rv-it.th{background:rgba(255,209,102,.1)}
+.rv-re .rv-av{width:34px;height:34px;font-size:15px}
+.rv-re .rv-hd b,.rv-re .rv-txt{font-size:16px}
+.rv-off{opacity:.6}
+.rv-msg{padding:28px 20px;text-align:center;color:var(--muted);font-size:16px}
+.rv-foot{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+.rv-ov{position:fixed;inset:0;z-index:125;background:rgba(0,0,0,.76);display:flex;align-items:center;justify-content:center;padding:20px}
+.rv-ov[hidden]{display:none}
+.rv-box{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain;padding:26px 24px 22px;background:#0e2246}
+.rv-box h3{font-size:22px;font-weight:900;margin:0 44px 6px 0;overflow-wrap:anywhere}
+.rv-box p{margin:0 0 14px;font-size:15px;color:var(--muted)}
+.rv-x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#0e2246;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.rv-f{display:block;margin:0 0 14px}
+.rv-f>span{display:block;margin-bottom:5px;font-size:15px;font-weight:700}
+.rv-f input,.rv-f textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font:inherit;font-size:17px}
+.rv-f textarea{min-height:140px;resize:vertical;line-height:1.7}
+.rv-pick{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:0 0 14px;padding:0;border:0}
+.rv-pick legend{padding:0;font-size:15px;font-weight:700}
+.rv-pick button{width:48px;height:48px;padding:0;border:0;background:none;font-size:36px;line-height:1;color:rgba(255,255,255,.3);cursor:pointer}
+.rv-pick button.on{color:var(--gold)}
+.rv-pick em{margin-left:8px;font-style:normal;font-size:15px;color:var(--muted)}
+.rv-up{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}
+.rv-up div{position:relative;width:84px;height:84px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.rv-up img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.rv-up div button{position:absolute;top:-8px;right:-8px;width:30px;height:30px;border-radius:50%;border:2px solid #0e2246;background:#e0263a;color:#fff;font-size:16px;line-height:1;padding:0;cursor:pointer}
+.rv-add{width:84px;height:84px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.45);background:none;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4;cursor:pointer}
+.rv-box p.rv-err{margin:10px 0 0;color:#ffb3bc;font-weight:700}
+.rv-box p.rv-err:empty{display:none}
+.rv-send{display:flex;gap:10px;margin-top:16px}
+.rv-send .btn{flex:1}
+.rv-send .btn:disabled{opacity:.6;cursor:default}
+.rv-view img{max-width:96vw;max-height:88dvh;border-radius:10px;object-fit:contain}
+@media (max-width:900px){
+  .rv-sum{grid-template-columns:auto 1fr;padding:20px 18px;gap:16px 18px}
+  .rv-avg{min-width:96px}
+  .rv-avg b{font-size:42px}
+  .rv-st{font-size:17px;letter-spacing:1px}
+  .rv-go{grid-column:1/-1}
+  .rv-go .btn{width:100%}
+  .rv-it{padding:16px}
+  .rv-txt{font-size:16px}
+  .rv-re{padding-left:10px}
+  .rv-im{width:calc(50% - 5px);height:auto;aspect-ratio:1/1}
+}
+@media (max-width:640px){
+  .rv-ov:not(.rv-view){align-items:flex-end;padding:0}
+  .rv-box{max-width:none;max-height:94dvh;border-radius:22px 22px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+}
 </style>
 <style id="texCSS"></style>
 </head>
@@ -880,6 +971,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <a class="nl" href="#prep">課前準備</a>
       <a class="nl" href="#final-mission">結業任務</a>
       <a class="nl" href="#captain">講師介紹</a>
+      <a class="nl" href="#reviews">學員評價</a>
       <a class="nl dl" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載 PDF</a>
       <a class="btn btn-primary btn-sm" href="#offer">立即預購</a>
     </nav>
@@ -887,7 +979,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 </header>
 
 <nav class="mtabs" id="mtabs" aria-label="段落選單">
-  <a href="#galaxy">學什麼</a><a href="#offer">耶誕優惠</a><a href="#brief">怎麼上課</a><a href="#prep">課前準備</a><a href="#final-mission">結業任務</a><a href="#captain">講師介紹</a>
+  <a href="#galaxy">學什麼</a><a href="#offer">耶誕優惠</a><a href="#brief">怎麼上課</a><a href="#prep">課前準備</a><a href="#final-mission">結業任務</a><a href="#captain">講師介紹</a><a href="#reviews">學員評價</a>
 </nav>
 
 <nav class="dots" id="dots" aria-label="航程進度">
@@ -898,6 +990,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
   <a href="#prep"><span>課前準備</span></a>
   <a href="#final-mission"><span>結業任務</span></a>
   <a href="#captain"><span>講師介紹</span></a>
+  <a href="#reviews"><span>學員評價</span></a>
   <a href="#launch"><span>立即預購</span></a>
 </nav>
 
@@ -1169,6 +1262,24 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
         <a class="lk" href="https://lin.ee/4xw8yKI" target="_blank" rel="noopener"><i>🎁</i><span><b>官方 LINE@ 客服</b><small>課程問題直接問・@sni5329r</small></span></a>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== 學員評價 ===== -->
+<section id="reviews">
+  <div class="wrap"><div class="chap"><b>07</b>學員評價</div></div>
+  <div class="wrap">
+    <span class="eyebrow">Reviews · 學員評價</span>
+    <h2>上過課的學員，<span class="grad">怎麼說</span></h2>
+    <p class="lead">實體課與線上課學員都可以評分、留言、附上圖片，蘋果爸會在這裡回覆。</p>
+    <div class="card rv-sum">
+      <div class="rv-avg" id="rvAvg"><b class="none">讀取中…</b></div>
+      <div class="rv-dist" id="rvDist"></div>
+      <div class="rv-go"><button class="btn btn-primary" id="rvNew" type="button">✍️ 我要評價</button><small id="rvHint">第一次需輸入學員碼</small></div>
+    </div>
+    <p class="rv-me" id="rvMe" hidden></p>
+    <div class="rv-list" id="rvList" aria-live="polite"><div class="card rv-msg">評價讀取中…</div></div>
+    <div class="rv-foot"><button class="btn btn-ghost" id="rvMore" type="button" hidden>看更多評價</button><button class="rv-tx" id="rvTeacher" type="button">講師登入</button></div>
   </div>
 </section>
 
@@ -1951,6 +2062,216 @@ zoom.addEventListener('click',function(e){if(e.target===zoom)zoom.close()});
   ((seen||!live)?call('get'):call('hit').then(function(v){if(v!==null){try{localStorage.setItem('aco-seen-'+ME,'1')}catch(e){}}return v})).then(function(v){
     if(v!==null)el.textContent='👀 本頁瀏覽 '+v.toLocaleString()+' 人次';
   });
+})();
+</script>
+<div class="rv-ov" id="rvOv" hidden><div class="card rv-box" id="rvBox" role="dialog" aria-modal="true" aria-labelledby="rvT"></div></div>
+<div class="rv-ov rv-view" id="rvView" role="dialog" aria-modal="true" aria-label="圖片放大" hidden><button class="rv-x" type="button" aria-label="關閉">×</button><img alt="學員附上的圖片"></div>
+<script>
+/* 學員評價：資料在獨立的 Google 後台；學員碼與講師碼都由後台驗證，網頁裡沒有 */
+(function(){
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbxz8EHd5pC9i0iUh4ExszTna5RaXkER5Qxq3fux7EZJWmPUm2ftzSwJL4Yyg_pMgY4O/exec',TK='aco-rv-tok',IMG_N=4,IMG_MAX=400000,PAGE=10;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return [].map.call(a,function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
+var tok='';try{tok=localStorage.getItem(TK)||''}catch(e){}
+function needTok(){if(!/^[0-9a-f]{64}$/.test(tok)){tok=rnd(32);try{localStorage.setItem(TK,tok)}catch(e){}}}
+var D=null,shown=PAGE,tt;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
+var ERR={code:'學員碼不正確，請再確認一次。',pass:'講師碼不正確，請再確認一次。',name:'名稱請填 2 到 16 個字。',reserved:'這個名稱保留給講師，請換一個。',
+  locked:'輸入錯誤太多次，請約 15 分鐘後再試。',setup:'後台還沒設定完成，請稍後再試。',login:'這台裝置還沒驗證，請先輸入學員碼。',isteacher:'這台裝置目前是講師身分，請先登出。',
+  rated:'你已經評過星了，請到自己的評價按「編輯」修改星數。',short:'請至少寫 2 個字，或附上一張圖片。',fast:'送出太快了，請等幾秒再試。',daymax:'今天的次數已達上限，請明天再來。',
+  img:'圖片無法上傳，最多 4 張，請移除後重新選擇。',gone:'這則留言已經不在了，請重新整理頁面。',notmine:'只能修改自己的留言。',self:'不能替自己的留言按讚。',busy:'現在使用的人較多，請稍後再按一次。',net:'連線失敗，請檢查網路後再試一次。'};
+function msg(e){return ERR[e]||'系統忙碌，請稍後再試。'}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+/* 同一筆重送時帶同一個 rid，後台不會重複寫入 */
+function call(q){
+  q.tok=tok;q.rid=rnd(12);var body=JSON.stringify(q);
+  function once(){
+    var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},45000);
+    return fetch(API,{method:'POST',body:body,signal:ac?ac.signal:undefined}).then(function(r){return r.json()}).catch(function(){return {ok:false,err:'net'}}).then(function(j){clearTimeout(tm);return j});
+  }
+  return once().then(function(j){return !j.ok&&(j.err==='net'||j.err==='busy')?wait(1500).then(once):j});
+}
+function act(q){return call(q).then(function(j){if(j.ok&&j.items){D=j;render()}return j})}
+
+/* ---------- 列表 ---------- */
+function stars(n){var r=Math.round(n);return '<span class="rv-st" role="img" aria-label="'+n+' 顆星"><i>'+'★'.repeat(r)+'</i>'+'★'.repeat(5-r)+'</span>'}
+function day(t){var d=new Date(t);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function item(v,re){
+  var th=!!(D.me&&D.me.th),h='<article class="rv-it'+(re?'':' card')+(v.th?' th':'')+(v.hid?' rv-off':'')+'" data-id="'+esc(v.id)+'"><div class="rv-hd"><span class="rv-av'+(v.th?' th':'')+'" aria-hidden="true">'+(v.th?'🍎':esc(Array.from(v.name)[0]||'學'))+'</span><b>'+esc(v.name)+'</b>';
+  h+=v.th?'<span class="rv-tag th">講師</span>':'<span class="rv-tag'+(v.kind==='實體課學員'?' real':'')+'">'+esc(v.kind)+'</span>';
+  if(v.hid)h+='<span class="rv-tag hid">已隱藏，只有講師看得到</span>';
+  h+='<time>'+day(v.t)+(v.ed?'・已編輯':'')+'</time></div>';
+  if(v.star)h+=stars(v.star);
+  if(v.text)h+='<p class="rv-txt">'+esc(v.text)+'</p>';
+  if(v.imgs.length)h+='<div class="rv-imgs">'+v.imgs.map(function(x){return '<button class="rv-im" type="button" data-img="'+esc(x)+'" aria-label="放大圖片">圖片讀取中…</button>'}).join('')+'</div>';
+  h+='<div class="rv-act">';
+  h+=v.mine?'<span>👍 '+v.likes+'</span>':'<button type="button" data-a="like" aria-pressed="'+!!v.liked+'"'+(v.liked?' class="on"':'')+(v.hid?' disabled':'')+'>👍 '+(v.liked?'已按讚':'讚')+' '+v.likes+'</button>';
+  if(!re&&!v.hid)h+='<button type="button" data-a="reply">💬 回覆</button>';
+  if(v.mine)h+='<button type="button" data-a="edit">編輯</button>';
+  if(th&&!v.mine)h+='<button type="button" data-a="hide">'+(v.hid?'取消隱藏':'隱藏')+'</button>';
+  if(v.mine||th)h+='<button type="button" data-a="del">刪除</button>';
+  h+='</div>';
+  if(v.re&&v.re.length)h+='<div class="rv-re">'+v.re.map(function(r){return item(r,true)}).join('')+'</div>';
+  return h+'</article>';
+}
+function render(){
+  var me=D.me;
+  $('rvAvg').innerHTML=D.n?'<b>'+D.avg.toFixed(1)+'</b>'+'<span class="rv-st avg" aria-hidden="true" style="--p:'+D.avg*20+'%">★★★★★</span><small>'+D.n+' 人評分</small>':'<b class="none">尚無評分</b>'+stars(0);
+  $('rvDist').innerHTML=[5,4,3,2,1].map(function(s){var c=D.dist[s-1];return '<div>'+s+' 星<span><i style="width:'+(D.n?c/D.n*100:0)+'%"></i></span><em>'+c+'</em></div>'}).join('');
+  $('rvNew').textContent=me&&(me.th||me.rated)?'✍️ 我要留言':'✍️ 我要評價';
+  $('rvHint').hidden=!!me;$('rvTeacher').hidden=!!me;
+  $('rvMe').hidden=!me;
+  if(me)$('rvMe').innerHTML='目前身分：<b>'+esc(me.name)+'</b>（'+(me.th?'講師':esc(me.kind))+'）<button class="rv-tx" type="button" id="rvOut">登出</button>';
+  $('rvList').innerHTML=D.items.length?D.items.slice(0,shown).map(function(v){return item(v,false)}).join(''):'<div class="card rv-msg">還沒有評價，歡迎留下第一則！</div>';
+  $('rvMore').hidden=D.items.length<=shown;
+  watchImgs();
+}
+function load(){
+  return call({a:'list'}).then(function(j){
+    if(j.ok){D=j;render();return true}
+    if(!D){$('rvAvg').innerHTML='<b class="none">暫時讀不到</b>';$('rvList').innerHTML='<div class="card rv-msg">評價暫時讀不到。<button class="rv-tx" type="button" id="rvRetry">再試一次</button></div>'}
+    return false;
+  });
+}
+function find(id){var f=null;D.items.forEach(function(v){if(v.id===id)f=v;v.re.forEach(function(r){if(r.id===id)f=r})});return f}
+
+/* ---------- 圖片：捲到才讀，一次最多讀 3 張 ---------- */
+var pics={},queue=[],busyN=0;
+function pic(id){
+  if(!pics[id])pics[id]=new Promise(function(ok){queue.push({id:id,ok:ok});pump()});
+  return pics[id];
+}
+function pump(){
+  while(busyN<3&&queue.length)(function(q){
+    busyN++;
+    call({a:'img',id:q.id}).then(function(j){busyN--;if(!j.ok)delete pics[q.id];q.ok(j.ok?'data:image/jpeg;base64,'+j.b64:'');pump()});
+  })(queue.shift());
+}
+function showPic(b){pic(b.dataset.img).then(function(u){if(u)b.innerHTML='<img alt="學員附上的圖片" src="'+u+'">';else b.textContent='圖片讀取失敗，點一下重試'})}
+var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pio.unobserve(e.target);showPic(e.target)}})},{rootMargin:'300px'}):null;
+function watchImgs(){if(pio)pio.disconnect();[].forEach.call($('rvList').querySelectorAll('[data-img]'),function(b){if(pio)pio.observe(b);else showPic(b)})}
+function shrink(file){
+  return new Promise(function(ok,no){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onerror=function(){URL.revokeObjectURL(u);no()};
+    im.onload=function(){
+      var side=1400,q=.84,b='';
+      for(var i=0;i<9;i++){
+        var k=Math.min(1,side/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+        var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+        b=c.toDataURL('image/jpeg',q).split(',')[1]||'';
+        if(b&&b.length<=IMG_MAX)break;
+        if(q>.62)q-=.1;else side=Math.round(side*.8);
+      }
+      URL.revokeObjectURL(u);
+      if(b&&b.length<=IMG_MAX)ok(b);else no();
+    };
+    im.src=u;
+  });
+}
+
+/* ---------- 視窗 ---------- */
+var ov=$('rvOv'),box=$('rvBox'),view=$('rvView'),back=null,dirty=null,sending=false;
+function open(html){if(ov.hidden)back=document.activeElement;box.innerHTML='<button class="rv-x" type="button" data-x aria-label="關閉">×</button>'+html;ov.hidden=false;document.documentElement.style.overflow='hidden';box.scrollTop=0}
+function close(force){
+  if(!force&&(sending||(dirty&&dirty()&&!confirm('內容還沒送出，確定要關閉嗎？'))))return;
+  ov.hidden=true;box.innerHTML='';dirty=null;document.documentElement.style.overflow='';
+  if(back&&back.isConnected)back.focus({preventScroll:true});
+}
+function submit(form,label,run){
+  form.addEventListener('submit',function(e){
+    e.preventDefault();if(sending)return;
+    var b=form.querySelector('[type=submit]'),er=form.querySelector('.rv-err');
+    er.textContent='';sending=true;b.disabled=true;b.textContent='處理中…';
+    run().then(function(j){sending=false;b.disabled=false;b.textContent=label;if(j&&!j.ok){er.textContent=msg(j.err);er.scrollIntoView({block:'nearest'})}});
+  });
+}
+function joinBox(next){
+  open('<h3 id="rvT">輸入學員碼</h3><p>學員碼由蘋果爸提供，實體課與線上課不同。這台裝置只需要輸入一次。</p><form><label class="rv-f"><span>學員碼</span><input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" required></label><label class="rv-f"><span>顯示名稱（會公開，可用暱稱）</span><input name="nm" autocomplete="nickname" minlength="2" maxlength="16" required></label><p>之後要編輯自己的留言，請用同一台裝置的同一個瀏覽器。</p><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-primary" type="submit">確認</button></div></form>');
+  var f=box.querySelector('form');f.code.focus();
+  submit(f,'確認',function(){needTok();return act({a:'join',code:f.code.value,name:f.nm.value}).then(function(j){if(j.ok){sending=false;close(true);toast('驗證完成，歡迎 '+j.me.name);if(next)next()}return j})});
+}
+function teacherBox(){
+  open('<h3 id="rvT">講師登入</h3><p>第一次在這台裝置使用時，請輸入講師碼。之後會記住這台裝置。</p><form><label class="rv-f"><span>講師碼</span><input name="pw" type="password" autocomplete="off" maxlength="100" required></label><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-primary" type="submit">登入</button></div></form>');
+  var f=box.querySelector('form');f.pw.focus();
+  submit(f,'登入',function(){needTok();return act({a:'teacher',pass:f.pw.value}).then(function(j){if(j.ok){sending=false;close(true);toast('已記住這台講師裝置')}return j})});
+}
+/* o.up：回覆哪一則；o.v：編輯哪一則 */
+function writeBox(o){
+  var v=o.v,me=D.me,isRe=!!(o.up||(v&&v.id.charAt(0)==='R')),canStar=!isRe&&!me.th&&(!me.rated||!!(v&&v.star));
+  var star=v&&v.star||0,keep=v?v.imgs.slice():[],add=[],text0=v?v.text:'',star0=star,n0=keep.length;
+  var title=v?(isRe?'編輯回覆':'編輯留言'):o.up?'回覆 '+esc(o.up.name):me.th||me.rated?'我要留言':'我要評價',label=v?'儲存':'送出';
+  open('<h3 id="rvT">'+title+'</h3><p>以「'+esc(me.name)+'」（'+(me.th?'講師':esc(me.kind))+'）的身分公開發表。</p><form>'+(canStar?'<fieldset class="rv-pick"><legend>課程評分（只想留言可以不選）</legend>'+[1,2,3,4,5].map(function(n){return '<button type="button" data-s="'+n+'" aria-label="'+n+' 顆星">★</button>'}).join('')+'<em></em></fieldset>':'')+'<label class="rv-f"><span>內容</span><textarea name="tx" maxlength="1000"></textarea></label><div class="rv-up"></div><p>最多 4 張圖片，上傳前會自動縮小並移除拍攝資訊。</p><input type="file" accept="image/*" multiple hidden><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-ghost" type="button" data-x>取消</button><button class="btn btn-primary" type="submit">'+label+'</button></div></form>');
+  var f=box.querySelector('form'),up=box.querySelector('.rv-up'),file=box.querySelector('[type=file]'),er=box.querySelector('.rv-err'),pk=box.querySelector('.rv-pick');
+  f.tx.value=text0;
+  function paintStar(){if(!pk)return;[].forEach.call(pk.querySelectorAll('button'),function(b){var n=+b.dataset.s;b.classList.toggle('on',n<=star);b.setAttribute('aria-pressed',n===star)});pk.querySelector('em').textContent=star?star+' 顆星':'尚未評分'}
+  function paintImgs(){
+    up.innerHTML=keep.map(function(x,i){return '<div data-k="'+esc(x)+'"><button type="button" data-rk="'+i+'" aria-label="移除圖片">×</button></div>'}).join('')+add.map(function(b,i){return '<div><img alt="" src="data:image/jpeg;base64,'+b+'"><button type="button" data-ra="'+i+'" aria-label="移除圖片">×</button></div>'}).join('')+(keep.length+add.length<IMG_N?'<button class="rv-add" type="button">📷<br>加圖片</button>':'');
+    [].forEach.call(up.querySelectorAll('[data-k]'),function(d){pic(d.dataset.k).then(function(u){if(u)d.insertAdjacentHTML('afterbegin','<img alt="" src="'+u+'">')})});
+  }
+  paintStar();paintImgs();
+  if(pk)pk.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b){star=star===+b.dataset.s?0:+b.dataset.s;paintStar()}});
+  up.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||sending)return;
+    if(b.dataset.rk)keep.splice(+b.dataset.rk,1);else if(b.dataset.ra)add.splice(+b.dataset.ra,1);else{file.click();return}
+    paintImgs();
+  });
+  var reading=Promise.resolve();
+  file.addEventListener('change',function(){
+    var fs=[].slice.call(file.files),room=IMG_N-keep.length-add.length;file.value='';er.textContent=fs.length>room?'最多 4 張圖片，多的沒有加入。':'';
+    fs.slice(0,room).forEach(function(x){reading=reading.then(function(){return shrink(x)}).then(function(b){if(keep.length+add.length<IMG_N){add.push(b);if(up.isConnected)paintImgs()}},function(){er.textContent='有圖片打不開，請改用 JPG 或 PNG。'})});
+  });
+  dirty=function(){return f.tx.value!==text0||star!==star0||add.length>0||keep.length!==n0};
+  submit(f,label,function(){
+    return reading.then(function(){
+      if(f.tx.value.trim().length<2&&!keep.length&&!add.length)return {ok:false,err:'short'};
+      var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};
+      q.text=f.tx.value;q.star=star;q.imgs=add;
+      return act(q).then(function(j){
+        if(j.ok){sending=false;close(true);toast(v?'已儲存':'已發表，謝謝你！')}
+        else if(j.err==='login'){D.me=null;render()}
+        return j;
+      });
+    });
+  });
+  if(!pk)f.tx.focus();
+}
+function withMe(fn){if(!D){load().then(function(ok){if(ok)withMe(fn);else toast(msg('net'))});return}if(D.me)fn();else joinBox(fn)}
+
+/* ---------- 操作 ---------- */
+$('rvNew').addEventListener('click',function(){withMe(function(){writeBox({})})});
+$('rvTeacher').addEventListener('click',teacherBox);
+$('rvMore').addEventListener('click',function(){shown+=PAGE;render()});
+$('rvMe').addEventListener('click',function(e){
+  if(e.target.id!=='rvOut'||!confirm('確定要登出這台裝置嗎？再次使用需要重新輸入'+(D.me.th?'講師碼':'學員碼')+'。'))return;
+  e.target.disabled=true;act({a:'logout'}).then(function(j){toast(j.ok?'已登出':msg(j.err));if(!j.ok)render()});
+});
+$('rvList').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.id==='rvRetry'){b.disabled=true;load();return}
+  if(b.dataset.img){var im=b.querySelector('img');if(im){view.querySelector('img').src=im.src;view.hidden=false;view.querySelector('button').focus()}else{b.textContent='圖片讀取中…';showPic(b)}return}
+  var a=b.dataset.a,id=b.closest('[data-id]').dataset.id,v=find(id);if(!a||!v)return;
+  function go(q,done){b.disabled=true;act(q).then(function(j){if(j.ok){if(done)toast(done)}else{b.disabled=false;toast(msg(j.err));if(j.err==='login'){D.me=null;render()}}})}
+  if(a==='like'){if(D.me)go({a:'like',id:id,on:!v.liked});else joinBox(function(){var w=find(id);if(w&&!w.liked&&!w.mine)act({a:'like',id:id,on:true}).then(function(j){if(!j.ok)toast(msg(j.err))})})}
+  else if(a==='reply')withMe(function(){writeBox({up:v})});
+  else if(a==='edit')writeBox({v:v});
+  else if(a==='hide')go({a:'hide',id:id,on:!v.hid},v.hid?'已取消隱藏':'已隱藏');
+  else if(a==='del'&&confirm('確定要刪除這則'+(v.re?(v.re.length?'留言嗎？底下的回覆也會一起消失。':'留言嗎？'):'回覆嗎？')))go({a:'del',id:id},'已刪除');
+});
+box.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+view.addEventListener('click',function(){view.hidden=true});
+document.addEventListener('keydown',function(e){
+  if(!view.hidden){if(e.key==='Escape')view.hidden=true;return}
+  if(ov.hidden)return;
+  if(e.key==='Escape'){close();return}
+  if(e.key==='Tab'){var fs=[].filter.call(box.querySelectorAll('button,input,textarea'),function(x){return !x.disabled&&x.offsetParent});if(!fs.length)return;
+    if(e.shiftKey&&document.activeElement===fs[0]){e.preventDefault();fs[fs.length-1].focus()}else if(!e.shiftKey&&document.activeElement===fs[fs.length-1]){e.preventDefault();fs[0].focus()}}
+});
+/* 快捲到這一區才讀資料，不拖慢開頁 */
+if('IntersectionObserver' in window){var lo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){lo.disconnect();load()}},{rootMargin:'1500px'});lo.observe($('reviews'))}else load();
 })();
 </script>
 </body>
