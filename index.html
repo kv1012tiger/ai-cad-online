@@ -2080,7 +2080,7 @@ var D=null,shown=PAGE,tt;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
 var ERR={code:'學員碼不正確，請再確認一次。',pass:'講師碼不正確，請再確認一次。',name:'名稱請填 2 到 16 個字。',reserved:'這個名稱保留給講師，請換一個。',
   locked:'輸入錯誤太多次，請約 15 分鐘後再試。',setup:'後台還沒設定完成，請稍後再試。',login:'這台裝置還沒驗證，請先輸入學員碼。',isteacher:'這台裝置目前是講師身分，請先登出。',
-  rated:'你已經評過星了，請到自己的評價按「編輯」修改星數。',short:'請至少寫 2 個字，或附上一張圖片。',fast:'送出太快了，請等幾秒再試。',daymax:'今天的次數已達上限，請明天再來。',
+  rated:'你已經評過星了，請到自己的評價按「編輯」修改星數。',short:'請寫點內容，或附上一張圖片。',empty:'請選星數、寫點內容，或附上一張圖片。',fast:'送出太快了，請等幾秒再試。',daymax:'今天的次數已達上限，請明天再來。',
   img:'圖片無法上傳，最多 4 張，請移除後重新選擇。',gone:'這則留言已經不在了，請重新整理頁面。',notmine:'只能修改自己的留言。',self:'不能替自己的留言按讚。',busy:'現在使用的人較多，請稍後再按一次。',net:'連線失敗，請檢查網路後再試一次。'};
 function msg(e){return ERR[e]||'系統忙碌，請稍後再試。'}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -2227,7 +2227,7 @@ function writeBox(o){
   dirty=function(){return f.tx.value!==text0||star!==star0||add.length>0||keep.length!==n0};
   submit(f,label,function(){
     return reading.then(function(){
-      if(f.tx.value.trim().length<2&&!keep.length&&!add.length)return {ok:false,err:'short'};
+      if(!f.tx.value.trim()&&!keep.length&&!add.length&&!star)return {ok:false,err:canStar?'empty':'short'};
       var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};
       q.text=f.tx.value;q.star=star;q.imgs=add;
       return act(q).then(function(j){
