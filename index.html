@@ -2116,7 +2116,27 @@ function call(q){
   }
   return once().then(function(j){return !j.ok&&(j.err==='net'||j.err==='busy')?wait(1500).then(once):j});
 }
-function act(q){return call(q).then(function(j){if(j.ok&&j.items){ver++;D=j;render();keepList()}return j})}
+function act(q){return call(q).then(function(j){if(j.ok&&j.items){ver++;D=j;pend();render();keepList()}return j})}
+/* 按讚：畫面先變，後台在背景寫入；失敗再恢復原狀 */
+var lkq={};
+function pend(){for(var k in lkq){var w=find(k),s=lkq[k];if(w&&!w.liked!==!s.want){w.liked=s.want;w.likes=Math.max(0,w.likes+(s.want?1:-1))}}}
+function likeTap(id){
+  var v=find(id);if(!v||v.mine||v.hid)return;
+  var s=lkq[id]||(lkq[id]={b:!!v.liked,n:v.likes,busy:0});
+  s.want=!v.liked;v.liked=s.want;v.likes=Math.max(0,v.likes+(s.want?1:-1));ver++;render();
+  if(!s.busy)likeSend(id,s);
+}
+function likeSend(id,s){
+  var want=s.want;s.busy=1;
+  call({a:'like',id:id,on:want}).then(function(j){
+    if(j.ok&&s.want!==want){likeSend(id,s);return} /* 等待時又按了，送最後的狀態 */
+    delete lkq[id];ver++;
+    if(j.ok){if(j.items){D=j;pend();render();keepList()}return}
+    var w=find(id);if(w){w.liked=s.b;w.likes=s.n}
+    if(j.err==='login')D.me=null;
+    render();toast(msg(j.err));
+  });
+}
 
 /* ---------- 列表 ---------- */
 function stars(n){var r=Math.round(n);return '<span class="rv-st" role="img" aria-label="'+n+' 顆星"><i>'+'★'.repeat(r)+'</i>'+'★'.repeat(5-r)+'</span>'}
@@ -2166,7 +2186,7 @@ function load(){
   var v0=ver;
   return call({a:'list'}).then(function(j){
     if(ver!==v0)return true; /* 等待時已經有更新的結果 */
-    if(j.ok){if(JSON.stringify(j)!==JSON.stringify(D)){D=j;render();keepList()}return true}
+    if(j.ok){if(JSON.stringify(j)!==JSON.stringify(D)){D=j;pend();render();keepList()}return true}
     if(!D){$('rvAvg').innerHTML='<b class="none">暫時讀不到</b>';$('rvList').innerHTML='<div class="card rv-msg">評價暫時讀不到。<button class="rv-tx" type="button" id="rvRetry">再試一次</button></div>'}
     return false;
   });
@@ -2291,7 +2311,7 @@ $('rvList').addEventListener('click',function(e){
   if(b.dataset.img){var im=b.querySelector('img');if(im){view.querySelector('img').src=im.src;view.hidden=false;view.querySelector('button').focus()}else{b.textContent='圖片讀取中…';showPic(b)}return}
   var a=b.dataset.a,id=b.closest('[data-id]').dataset.id,v=find(id);if(!a||!v)return;
   function go(q,done){b.disabled=true;act(q).then(function(j){if(j.ok){if(done)toast(done)}else{b.disabled=false;toast(msg(j.err));if(j.err==='login'){D.me=null;render()}}})}
-  if(a==='like'){if(D.me)go({a:'like',id:id,on:!v.liked});else joinBox(function(){var w=find(id);if(w&&!w.liked&&!w.mine)act({a:'like',id:id,on:true}).then(function(j){if(!j.ok)toast(msg(j.err))})})}
+  if(a==='like'){if(D.me)likeTap(id);else joinBox(function(){var w=find(id);if(w&&!w.liked&&!w.mine)likeTap(id)})}
   else if(a==='reply')withMe(function(){writeBox({up:v})});
   else if(a==='edit')writeBox({v:v});
   else if(a==='hide')go({a:'hide',id:id,on:!v.hid},v.hid?'已取消隱藏':'已隱藏');
