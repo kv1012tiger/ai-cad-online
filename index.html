@@ -2148,7 +2148,7 @@ function item(v,re){
   h+='<time>'+day(v.t)+(v.ed?'・已編輯':'')+'</time></div>';
   if(v.star)h+=stars(v.star);
   if(v.text)h+='<p class="rv-txt">'+esc(v.text)+'</p>';
-  if(v.imgs.length)h+='<div class="rv-imgs">'+v.imgs.map(function(x){return '<button class="rv-im" type="button" data-img="'+esc(x)+'" aria-label="放大圖片">圖片讀取中…</button>'}).join('')+'</div>';
+  if(v.imgs.length)h+='<div class="rv-imgs">'+v.imgs.map(function(x){return '<button class="rv-im" type="button" data-img="'+esc(x)+'" aria-label="放大圖片">'+(done[x]?'<img alt="學員附上的圖片" src="'+esc(done[x])+'">':'圖片讀取中…')+'</button>'}).join('')+'</div>';
   h+='<div class="rv-act">';
   h+=v.mine?'<span>👍 '+v.likes+'</span>':'<button type="button" data-a="like" aria-pressed="'+!!v.liked+'"'+(v.liked?' class="on"':'')+(v.hid?' disabled':'')+'>👍 '+(v.liked?'已按讚':'讚')+' '+v.likes+'</button>';
   if(!re&&!v.hid)h+='<button type="button" data-a="reply">💬 回覆</button>';
@@ -2186,28 +2186,38 @@ function load(){
   var v0=ver;
   return call({a:'list'}).then(function(j){
     if(ver!==v0)return true; /* 等待時已經有更新的結果 */
-    if(j.ok){if(JSON.stringify(j)!==JSON.stringify(D)){D=j;pend();render();keepList()}return true}
+    if(j.ok){dbKeep(j);if(JSON.stringify(j)!==JSON.stringify(D)){D=j;pend();render();keepList()}return true}
     if(!D){$('rvAvg').innerHTML='<b class="none">暫時讀不到</b>';$('rvList').innerHTML='<div class="card rv-msg">評價暫時讀不到。<button class="rv-tx" type="button" id="rvRetry">再試一次</button></div>'}
     return false;
   });
 }
 function find(id){var f=null;D.items.forEach(function(v){if(v.id===id)f=v;v.re.forEach(function(r){if(r.id===id)f=r})});return f}
 
-/* ---------- 圖片：捲到才讀，一次最多讀 3 張 ---------- */
-var pics={},queue=[],busyN=0;
+/* ---------- 圖片：讀過的存在這台裝置；目前這頁的圖片一顯示就開始讀，一次最多讀 3 張 ---------- */
+var pics={},done={},queue=[],busyN=0,idb=null;
+function db(){
+  if(!idb)idb=new Promise(function(ok){try{var r=indexedDB.open('aco-rv',1);r.onupgradeneeded=function(){r.result.createObjectStore('img')};r.onsuccess=function(){ok(r.result)};r.onerror=r.onblocked=function(){ok(null)}}catch(e){ok(null)}});
+  return idb;
+}
+function dbGet(id){return db().then(function(d){return d?new Promise(function(ok){try{var q=d.transaction('img').objectStore('img').get(id);q.onsuccess=function(){ok(typeof q.result==='string'?q.result:'')};q.onerror=function(){ok('')}}catch(e){ok('')}}):''})}
+function dbPut(id,u){db().then(function(d){try{if(d)d.transaction('img','readwrite').objectStore('img').put(u,id)}catch(e){}})}
+/* 只留還在評價裡的圖片，刪掉或隱藏的就清掉 */
+function dbKeep(j){
+  var keep={};j.items.forEach(function(v){v.imgs.forEach(function(x){keep[x]=1});v.re.forEach(function(r){r.imgs.forEach(function(x){keep[x]=1})})});
+  db().then(function(d){try{if(!d)return;var st=d.transaction('img','readwrite').objectStore('img');if(!st.getAllKeys)return;var q=st.getAllKeys();q.onsuccess=function(){q.result.forEach(function(k){if(!keep[k])st.delete(k)})}}catch(e){}});
+}
 function pic(id){
-  if(!pics[id])pics[id]=new Promise(function(ok){queue.push({id:id,ok:ok});pump()});
+  if(!pics[id])pics[id]=dbGet(id).then(function(u){return u||new Promise(function(ok){queue.push({id:id,ok:ok});pump()})}).then(function(u){if(u)done[id]=u;else delete pics[id];return u});
   return pics[id];
 }
 function pump(){
   while(busyN<3&&queue.length)(function(q){
     busyN++;
-    call({a:'img',id:q.id}).then(function(j){busyN--;if(!j.ok)delete pics[q.id];q.ok(j.ok?'data:image/jpeg;base64,'+j.b64:'');pump()});
+    call({a:'img',id:q.id}).then(function(j){busyN--;var u=j.ok&&j.b64?'data:image/jpeg;base64,'+j.b64:'';if(u)dbPut(q.id,u);q.ok(u);pump()});
   })(queue.shift());
 }
-function showPic(b){pic(b.dataset.img).then(function(u){if(u)b.innerHTML='<img alt="學員附上的圖片" src="'+u+'">';else b.textContent='圖片讀取失敗，點一下重試'})}
-var pio='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){pio.unobserve(e.target);showPic(e.target)}})},{rootMargin:'300px'}):null;
-function watchImgs(){if(pio)pio.disconnect();[].forEach.call($('rvList').querySelectorAll('[data-img]'),function(b){if(pio)pio.observe(b);else showPic(b)})}
+function showPic(b){pic(b.dataset.img).then(function(u){if(u)b.innerHTML='<img alt="學員附上的圖片" src="'+esc(u)+'">';else b.textContent='圖片讀取失敗，點一下重試'})}
+function watchImgs(){[].forEach.call($('rvList').querySelectorAll('[data-img]'),function(b){if(!b.querySelector('img'))showPic(b)})}
 function shrink(file){
   return new Promise(function(ok,no){
     var u=URL.createObjectURL(file),im=new Image();
