@@ -940,6 +940,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-add{width:84px;height:84px;border-radius:12px;border:1.5px dashed rgba(255,255,255,.45);background:none;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4;cursor:pointer}
 .rv-box p.rv-err{margin:10px 0 0;color:#ffb3bc;font-weight:700}
 .rv-box p.rv-err:empty{display:none}
+.rv-box p.rv-need{margin:0 0 10px;color:var(--gold);font-weight:700}
 .rv-send{display:flex;gap:10px;margin-top:16px}
 .rv-send .btn{flex:1}
 .rv-send .btn:disabled{opacity:.6;cursor:default}
@@ -2103,7 +2104,7 @@ function oldList(){try{var o=JSON.parse(localStorage.getItem(LK)||'null');if(o&&
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2400)}
 var ERR={code:'學員碼不正確，請再確認一次。',pass:'講師碼不正確，請再確認一次。',name:'名稱請填 2 到 16 個字。',reserved:'這個名稱保留給講師，請換一個。',
   locked:'輸入錯誤太多次，請約 15 分鐘後再試。',setup:'後台還沒設定完成，請稍後再試。',login:'這台裝置還沒驗證，請先輸入學員碼。',isteacher:'這台裝置目前是講師身分，請先登出。',
-  rated:'你已經評過星了，請到自己的評價按「編輯」修改星數。',short:'請寫點內容，或附上一張圖片。',empty:'請選星數、寫點內容，或附上一張圖片。',fast:'送出太快了，請等幾秒再試。',daymax:'今天的次數已達上限，請明天再來。',
+  rated:'你已經評過星了，請到自己的評價按「編輯」修改星數。',short:'請寫點內容，或附上一張圖片。',empty:'請選星數、寫點內容，或附上一張圖片。',fast:'送出太快了，請等幾秒再試。',daymax:'今天的次數已達上限，請明天再來。',nostar:'請先選擇星數。',
   img:'圖片無法上傳，最多 4 張，請移除後重新選擇。',gone:'這則留言已經不在了，請重新整理頁面。',notmine:'只能修改自己的留言。',self:'不能替自己的留言按讚。',busy:'現在使用的人較多，請稍後再按一次。',net:'連線失敗，請檢查網路後再試一次。'};
 function msg(e){return ERR[e]||'系統忙碌，請稍後再試。'}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
@@ -2270,7 +2271,7 @@ function writeBox(o){
   var v=o.v,me=D.me,isRe=!!(o.up||(v&&v.id.charAt(0)==='R')),canStar=!isRe&&!me.th&&(!me.rated||!!(v&&v.star));
   var star=v&&v.star||0,keep=v?v.imgs.slice():[],add=[],text0=v?v.text:'',star0=star,n0=keep.length;
   var title=v?(isRe?'編輯回覆':'編輯留言'):o.up?'回覆 '+esc(o.up.name):me.th||me.rated?'我要留言':'我要評價',label=v?'儲存':'送出';
-  open('<h3 id="rvT">'+title+'</h3><p>以「'+esc(me.name)+'」（'+(me.th?'講師':esc(me.kind))+'）的身分公開發表。</p><form>'+(canStar?'<fieldset class="rv-pick"><legend>課程評分（只想留言可以不選）</legend>'+[1,2,3,4,5].map(function(n){return '<button type="button" data-s="'+n+'" aria-label="'+n+' 顆星">★</button>'}).join('')+'<em></em></fieldset>':'')+'<label class="rv-f"><span>內容</span><textarea name="tx" maxlength="1000"></textarea></label><div class="rv-up"></div><p>最多 4 張圖片，上傳前會自動縮小並移除拍攝資訊。</p><input type="file" accept="image/*" multiple hidden><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-ghost" type="button" data-x>取消</button><button class="btn btn-primary" type="submit">'+label+'</button></div></form>');
+  open('<h3 id="rvT">'+title+'</h3><p>以「'+esc(me.name)+'」（'+(me.th?'講師':esc(me.kind))+'）的身分公開發表。</p><form>'+(canStar&&v&&!v.star?'<p class="rv-need">這則評價還沒有星星，請補上星數。</p>':'')+(canStar?'<fieldset class="rv-pick"><legend>課程評分（必選）</legend>'+[1,2,3,4,5].map(function(n){return '<button type="button" data-s="'+n+'" aria-label="'+n+' 顆星">★</button>'}).join('')+'<em></em></fieldset>':'')+'<label class="rv-f"><span>內容</span><textarea name="tx" maxlength="1000"></textarea></label><div class="rv-up"></div><p>最多 4 張圖片，上傳前會自動縮小並移除拍攝資訊。</p><input type="file" accept="image/*" multiple hidden><p class="rv-err" role="alert"></p><div class="rv-send"><button class="btn btn-ghost" type="button" data-x>取消</button><button class="btn btn-primary" type="submit">'+label+'</button></div></form>');
   var f=box.querySelector('form'),up=box.querySelector('.rv-up'),file=box.querySelector('[type=file]'),er=box.querySelector('.rv-err'),pk=box.querySelector('.rv-pick');
   f.tx.value=text0;
   function paintStar(){if(!pk)return;[].forEach.call(pk.querySelectorAll('button'),function(b){var n=+b.dataset.s;b.classList.toggle('on',n<=star);b.setAttribute('aria-pressed',n===star)});pk.querySelector('em').textContent=star?star+' 顆星':'尚未評分'}
@@ -2293,6 +2294,7 @@ function writeBox(o){
   dirty=function(){return f.tx.value!==text0||star!==star0||add.length>0||keep.length!==n0};
   submit(f,label,function(){
     return reading.then(function(){
+      if(canStar&&!star)return {ok:false,err:'nostar'};
       if(!f.tx.value.trim()&&!keep.length&&!add.length&&!star)return {ok:false,err:canStar?'empty':'short'};
       var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};
       q.text=f.tx.value;q.star=star;q.imgs=add;
