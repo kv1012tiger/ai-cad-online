@@ -942,13 +942,16 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-box p.rv-err:empty{display:none}
 .rv-box p.rv-need{margin:0 0 10px;color:var(--gold);font-weight:700}
 /* 第 136 批：上架標籤、評價星數格、贈品卡、長文與回覆收合 */
-.price-line .meta.live{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.6);color:#8ff5bd;font-size:16px;font-weight:800}
+.price-line .meta.live{display:inline-flex;align-items:center;padding:10px 22px;border-radius:999px;background:#2fd47a;border:2px solid #b9ffd6;color:#05301a;font-size:22px;font-weight:900;letter-spacing:.02em;box-shadow:0 0 22px rgba(47,212,122,.55)}
+@media (max-width:640px){.price-line .meta.live{width:100%;justify-content:center;padding:10px 8px;font-size:clamp(14px,4.6vw,19px);letter-spacing:0;white-space:nowrap}}
 a.stat{display:block;color:inherit;text-decoration:none}
 a.stat:hover{border-color:var(--gold)}
-.rv-stat b{color:var(--gold)}
+.rv-stat b{color:var(--gold);white-space:nowrap}
 .rv-gift{margin:0 0 16px;padding:16px 20px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.08)}
 .rv-gift b{color:var(--gold);font-size:18px}
-.rv-gift ul{margin:8px 0;padding-left:1.3em;line-height:1.8;font-size:16px}
+.rv-gift ul{margin:8px 0;padding-left:1.3em;line-height:1.75;font-size:16px}
+.rv-gift li{margin:4px 0}
+.rv-gift em{display:block;font-style:normal;font-weight:800;color:var(--ink)}
 .rv-gift p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
 .rv-gift a{color:var(--gold);font-weight:700}
 .rv-txt.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
@@ -1054,7 +1057,7 @@ a.stat:hover{border-color:var(--gold)}
       <div class="stats">
         <div class="stat"><b>無限期</b><span>觀看期限</span></div>
         <div class="stat"><b class="grad-fire">6＋3</b><span>範本＋加碼附錄</span></div>
-        <a class="stat rv-stat" href="#reviews"><b id="rvStat">★ --</b><span>學員評價</span></a>
+        <a class="stat rv-stat" href="#reviews"><b>🎁 +2 附錄</b><span>寫評價加贈</span></a>
         <div class="stat"><b>Windows</b><span>系統授課</span></div>
       </div>
     </div>
@@ -1306,7 +1309,7 @@ a.stat:hover{border-color:var(--gold)}
     <span class="eyebrow">Reviews · 學員評價</span>
     <h2>上過課的學員，<span class="grad">怎麼說</span></h2>
     <p class="lead">實體課與線上課學員都可以評分、留言、附上圖片，蘋果爸會在這裡回覆。</p>
-    <div class="card rv-gift"><b>🎁 寫評價加碼贈送</b><ul><li>AI 程式入門課程（觀看 1 個月）</li><li>附錄 4 製作動態圖塊</li><li>附錄 5 DWG 原圖補標註（技能）</li></ul><p>選星數＋寫心得就送，成果圖片可附可不附。完成後到 <a href="https://lin.ee/4xw8yKI" target="_blank" rel="noopener">LINE@</a> 回報論壇會員名稱領取。</p></div>
+    <div class="card rv-gift"><b>🎁 寫評價加贈</b><ul><li><em>2,400 線上會員</em>附錄 4 製作動態圖塊、附錄 5 DWG 原圖補標註（技能）</li><li><em>3,600 線上會員</em>附錄 4、附錄 5＋AI 程式入門線上課程多送 1 個月（共 5 個月）</li><li><em>實體課學員</em>附錄 4、附錄 5＋AI 程式入門課程（觀看 1 個月）</li></ul><p>選星數＋寫心得就送，成果圖片可附可不附。完成後到 <a href="https://lin.ee/4xw8yKI" target="_blank" rel="noopener">LINE@</a> 回報論壇會員名稱領取。</p></div>
     <div class="card rv-sum">
       <div class="rv-avg" id="rvAvg"><div class="rv-sk" aria-hidden="true"><i class="n"></i><i style="width:100px"></i></div></div>
       <div class="rv-dist" id="rvDist"><div class="rv-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2197,7 +2200,6 @@ function render(){
   $('rvList').innerHTML=D.items.length?D.items.slice(page*PAGE,page*PAGE+PAGE).map(function(v){return item(v,false)}).join(''):'<div class="card rv-msg">還沒有評價，歡迎留下第一則！</div>';
   pager(pages);
   watchImgs();clips();
-  var st=$('rvStat');if(st)st.textContent=D.n?'★ '+D.avg.toFixed(1):'★ --';
 }
 var txOpen={},reOpen={};
 /* 超過 4 行才放「展開全文」 */
