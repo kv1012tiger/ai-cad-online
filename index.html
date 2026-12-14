@@ -957,6 +957,13 @@ a.stat:hover{border-color:var(--gold)}
 .rv-txt.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .rv-more{display:block;margin-top:2px;padding:4px 0}
 .rv-re[hidden]{display:none}
+/* 第 138 批：單元清單的 A4、A5 寫評價加贈卡 */
+.rg.gold h4.rg-sub{margin:18px 0 10px;color:#7ee2a8}
+a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:rgba(126,226,168,.55)}
+.ri .bi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(126,226,168,.14);font-size:24px}
+.ri.bonus .txt b em{color:#7ee2a8}
+.ri.bonus .ok{opacity:1;color:#7ee2a8}
+@media (max-width:640px){.ri .bi{width:38px;height:38px;font-size:20px}}
 .rv-send{display:flex;gap:10px;margin-top:16px}
 .rv-send .btn{flex:1}
 .rv-send .btn:disabled{opacity:.6;cursor:default}
@@ -1105,7 +1112,7 @@ a.stat:hover{border-color:var(--gold)}
     </div>
     <div class="route-groups reveal">
       <div class="rg"><h4>核心主題 · 6 個實作範本</h4><div class="rg-list" id="listCore"></div></div>
-      <div class="rg gold"><h4>加碼贈送 · 3 個附錄</h4><div class="rg-list" id="listMoon"></div></div>
+      <div class="rg gold"><h4>加碼贈送 · 3 個附錄</h4><div class="rg-list" id="listMoon"></div><h4 class="rg-sub">寫評價加贈 · 2 個附錄</h4><div class="rg-list"><a class="ri bonus" href="#reviews"><span class="bi" aria-hidden="true">🎁</span><span class="txt"><b><em>A4</em>製作動態圖塊</b><span>點我看領取方式</span></span><span class="ok">寫評價送</span></a><a class="ri bonus" href="#reviews"><span class="bi" aria-hidden="true">🎁</span><span class="txt"><b><em>A5</em>DWG 原圖補標註（技能）</b><span>點我看領取方式</span></span><span class="ok">寫評價送</span></a></div></div>
     </div>
     <div class="done-banner" id="doneBanner" role="status">
       <div><b>🎉 恭喜！你已走完整個耶誕雪島</b><p>9 個單元都看過了，下一站：選個方案，在家跟著做。</p></div>
