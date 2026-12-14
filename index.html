@@ -941,6 +941,19 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
 .rv-box p.rv-err{margin:10px 0 0;color:#ffb3bc;font-weight:700}
 .rv-box p.rv-err:empty{display:none}
 .rv-box p.rv-need{margin:0 0 10px;color:var(--gold);font-weight:700}
+/* 第 136 批：上架標籤、評價星數格、贈品卡、長文與回覆收合 */
+.price-line .meta.live{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(61,220,132,.16);border:1px solid rgba(61,220,132,.6);color:#8ff5bd;font-size:16px;font-weight:800}
+a.stat{display:block;color:inherit;text-decoration:none}
+a.stat:hover{border-color:var(--gold)}
+.rv-stat b{color:var(--gold)}
+.rv-gift{margin:0 0 16px;padding:16px 20px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.08)}
+.rv-gift b{color:var(--gold);font-size:18px}
+.rv-gift ul{margin:8px 0;padding-left:1.3em;line-height:1.8;font-size:16px}
+.rv-gift p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.rv-gift a{color:var(--gold);font-weight:700}
+.rv-txt.clip{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rv-more{display:block;margin-top:2px;padding:4px 0}
+.rv-re[hidden]{display:none}
 .rv-send{display:flex;gap:10px;margin-top:16px}
 .rv-send .btn{flex:1}
 .rv-send .btn:disabled{opacity:.6;cursor:default}
@@ -1028,7 +1041,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <div class="price-line">
         <s>原價 NT$3,600</s>
         <span class="big"><span class="xm">耶誕優惠 </span>NT$2,400<small>起</small></span>
-        <span class="meta">線上課程・✅ 已經正式上架開通</span>
+        <span class="meta live">✅ 課程已上架・報名後立即開始學習</span>
       </div>
       <div class="xcd" data-cd><span class="t">🎄 聖誕優惠倒數</span><span class="u"><b data-d>--</b><small>天</small></span><span class="u"><b data-h>--</b><small>時</small></span><span class="u"><b data-m>--</b><small>分</small></span><span class="u"><b data-s>--</b><small>秒</small></span></div>
       <div class="cta-row">
@@ -1041,7 +1054,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
       <div class="stats">
         <div class="stat"><b>無限期</b><span>觀看期限</span></div>
         <div class="stat"><b class="grad-fire">6＋3</b><span>範本＋加碼附錄</span></div>
-        <div class="stat"><b>已開通</b><span>線上課程正式上架</span></div>
+        <a class="stat rv-stat" href="#reviews"><b id="rvStat">★ --</b><span>學員評價</span></a>
         <div class="stat"><b>Windows</b><span>系統授課</span></div>
       </div>
     </div>
@@ -1293,6 +1306,7 @@ h2{font-size:clamp(28px,4.4vw,48px);font-weight:900;margin:14px 0 14px;letter-sp
     <span class="eyebrow">Reviews · 學員評價</span>
     <h2>上過課的學員，<span class="grad">怎麼說</span></h2>
     <p class="lead">實體課與線上課學員都可以評分、留言、附上圖片，蘋果爸會在這裡回覆。</p>
+    <div class="card rv-gift"><b>🎁 寫評價加碼贈送</b><ul><li>AI 程式入門課程（觀看 1 個月）</li><li>附錄 4 製作動態圖塊</li><li>附錄 5 DWG 原圖補標註（技能）</li></ul><p>選星數＋寫心得就送，成果圖片可附可不附。完成後到 <a href="https://lin.ee/4xw8yKI" target="_blank" rel="noopener">LINE@</a> 回報論壇會員名稱領取。</p></div>
     <div class="card rv-sum">
       <div class="rv-avg" id="rvAvg"><div class="rv-sk" aria-hidden="true"><i class="n"></i><i style="width:100px"></i></div></div>
       <div class="rv-dist" id="rvDist"><div class="rv-sk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -2148,16 +2162,17 @@ function item(v,re){
   if(v.hid)h+='<span class="rv-tag hid">已隱藏，只有講師看得到</span>';
   h+='<time>'+day(v.t)+(v.ed?'・已編輯':'')+'</time></div>';
   if(v.star)h+=stars(v.star);
-  if(v.text)h+='<p class="rv-txt">'+esc(v.text)+'</p>';
+  if(v.text)h+='<p class="rv-txt'+(re||txOpen[v.id]?'':' clip')+'">'+esc(v.text)+'</p>'+(!re&&txOpen[v.id]?'<button class="rv-tx rv-more" type="button" data-a="txt">收合 ▴</button>':'');
   if(v.imgs.length)h+='<div class="rv-imgs">'+v.imgs.map(function(x){return '<button class="rv-im" type="button" data-img="'+esc(x)+'" aria-label="放大圖片">'+(done[x]?'<img alt="學員附上的圖片" src="'+esc(done[x])+'">':'圖片讀取中…')+'</button>'}).join('')+'</div>';
   h+='<div class="rv-act">';
   h+=v.mine?'<span>👍 '+v.likes+'</span>':'<button type="button" data-a="like" aria-pressed="'+!!v.liked+'"'+(v.liked?' class="on"':'')+(v.hid?' disabled':'')+'>👍 '+(v.liked?'已按讚':'讚')+' '+v.likes+'</button>';
   if(!re&&!v.hid)h+='<button type="button" data-a="reply">💬 回覆</button>';
+  if(!re&&v.re&&v.re.length)h+='<button type="button" data-a="re" aria-expanded="'+!!reOpen[v.id]+'">'+(reOpen[v.id]?'▴ 收合回覆':'▾ 查看 '+v.re.length+' 則回覆')+'</button>';
   if(v.mine)h+='<button type="button" data-a="edit">編輯</button>';
   if(th&&!v.mine)h+='<button type="button" data-a="hide">'+(v.hid?'取消隱藏':'隱藏')+'</button>';
   if(v.mine||th)h+='<button type="button" data-a="del">刪除</button>';
   h+='</div>';
-  if(v.re&&v.re.length)h+='<div class="rv-re">'+v.re.map(function(r){return item(r,true)}).join('')+'</div>';
+  if(v.re&&v.re.length)h+='<div class="rv-re"'+(reOpen[v.id]?'':' hidden')+'>'+v.re.map(function(r){return item(r,true)}).join('')+'</div>';
   return h+'</article>';
 }
 /* 每頁 5 篇；頁數多時只列頭尾與目前頁附近 */
@@ -2181,8 +2196,12 @@ function render(){
   if(me)$('rvMe').innerHTML='目前身分：<b>'+esc(me.name)+'</b>（'+(me.th?'講師':esc(me.kind))+'）<button class="rv-tx" type="button" id="rvOut">登出</button>';
   $('rvList').innerHTML=D.items.length?D.items.slice(page*PAGE,page*PAGE+PAGE).map(function(v){return item(v,false)}).join(''):'<div class="card rv-msg">還沒有評價，歡迎留下第一則！</div>';
   pager(pages);
-  watchImgs();
+  watchImgs();clips();
+  var st=$('rvStat');if(st)st.textContent=D.n?'★ '+D.avg.toFixed(1):'★ --';
 }
+var txOpen={},reOpen={};
+/* 超過 4 行才放「展開全文」 */
+function clips(){[].forEach.call($('rvList').querySelectorAll('.rv-txt.clip'),function(p){if(p.scrollHeight>p.clientHeight+4)p.insertAdjacentHTML('afterend','<button class="rv-tx rv-more" type="button" data-a="txt">展開全文 ▾</button>');else p.classList.remove('clip')})}
 function load(){
   var v0=ver;
   return call({a:'list'}).then(function(j){
@@ -2296,7 +2315,7 @@ function writeBox(o){
     return reading.then(function(){
       if(canStar&&!star)return {ok:false,err:'nostar'};
       if(!f.tx.value.trim()&&!keep.length&&!add.length&&!star)return {ok:false,err:canStar?'empty':'short'};
-      var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};
+      var q=v?{a:'edit',id:v.id,keep:keep}:{a:'post',up:o.up?o.up.id:''};if(o.up)reOpen[o.up.id]=1;
       q.text=f.tx.value;q.star=star;q.imgs=add;
       return act(q).then(function(j){
         if(j.ok){sending=false;close(true);toast(v?'已儲存':'已發表，謝謝你！');if(!v&&!o.up&&page)goPage(0)}
@@ -2323,6 +2342,8 @@ $('rvList').addEventListener('click',function(e){
   if(b.dataset.img){var im=b.querySelector('img');if(im){view.querySelector('img').src=im.src;view.hidden=false;view.querySelector('button').focus()}else{b.textContent='圖片讀取中…';showPic(b)}return}
   var a=b.dataset.a,id=b.closest('[data-id]').dataset.id,v=find(id);if(!a||!v)return;
   function go(q,done){b.disabled=true;act(q).then(function(j){if(j.ok){if(done)toast(done)}else{b.disabled=false;toast(msg(j.err));if(j.err==='login'){D.me=null;render()}}})}
+  if(a==='txt'){var art=b.closest('[data-id]'),p=art.querySelector('.rv-txt');txOpen[id]=!txOpen[id];p.classList.toggle('clip',!txOpen[id]);b.textContent=txOpen[id]?'收合 ▴':'展開全文 ▾';if(!txOpen[id])art.scrollIntoView({block:'nearest'});return}
+  if(a==='re'){var box2=b.closest('[data-id]').querySelector('.rv-re');reOpen[id]=!reOpen[id];box2.hidden=!reOpen[id];b.setAttribute('aria-expanded',reOpen[id]);b.textContent=reOpen[id]?'▴ 收合回覆':'▾ 查看 '+v.re.length+' 則回覆';return}
   if(a==='like'){if(D.me)likeTap(id);else joinBox(function(){var w=find(id);if(w&&!w.liked&&!w.mine)likeTap(id)})}
   else if(a==='reply')withMe(function(){writeBox({up:v})});
   else if(a==='edit')writeBox({v:v});
