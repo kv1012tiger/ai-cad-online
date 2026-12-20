@@ -1023,7 +1023,7 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
       <a class="nl" href="#captain">講師介紹</a>
       <a class="nl" href="#reviews">學員評價</a>
       <a class="nl dl" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載 PDF</a>
-      <a class="btn btn-primary btn-sm" href="#offer">立即報名</a>
+      <a class="btn btn-primary btn-sm" href="#offer">立即購買</a>
     </nav>
   </div>
 </header>
@@ -1041,7 +1041,7 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
   <a href="#final-mission"><span>結業任務</span></a>
   <a href="#captain"><span>講師介紹</span></a>
   <a href="#reviews"><span>學員評價</span></a>
-  <a href="#launch"><span>立即報名</span></a>
+  <a href="#launch"><span>立即購買</span></a>
 </nav>
 
 <main>
@@ -1057,11 +1057,11 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
       <div class="price-line">
         <s>原價 NT$3,600</s>
         <span class="big"><span class="xm">耶誕優惠 </span>NT$2,400<small>起</small></span>
-        <span class="meta live">✅ 課程已上架・報名後立即開始學習</span>
+        <span class="meta live">✅ 課程已上架・購買開通後即可學習</span>
       </div>
       <div class="xcd" data-cd><span class="t">🎄 聖誕優惠倒數</span><span class="u"><b data-d>--</b><small>天</small></span><span class="u"><b data-h>--</b><small>時</small></span><span class="u"><b data-m>--</b><small>分</small></span><span class="u"><b data-s>--</b><small>秒</small></span></div>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#offer">選擇方案報名 →</a>
+        <a class="btn btn-primary" href="#offer">選擇方案購買 →</a>
         <a class="btn btn-explore" href="#galaxy">🏝️ 探索課程群島</a>
         <a class="btn btn-ghost" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載課程大綱 PDF</a>
         <a class="btn btn-ghost" href="AI幫你做_課前準備.pdf" data-dl="prep">⬇ 下載課前準備 PDF</a>
@@ -1140,7 +1140,7 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
       <h3 class="t">🎄 聖誕優惠倒數</h3>
       <div class="cd"><div><b data-d>--</b><small>天</small></div><div><b data-h>--</b><small>時</small></div><div><b data-m>--</b><small>分</small></div><div><b data-s>--</b><small>秒</small></div></div>
       <p class="p">優惠至 2026/12/31 23:59（台灣時間）</p>
-      <p class="open"><span>✅ 線上課程已經正式上架開通，</span><span>報名後即可開始上課</span></p>
+      <p class="open"><span>✅ 線上課程已經正式上架開通，</span><span>購買後即可開始上課</span></p>
     </div>
     <div class="plans">
       <article class="card plan reveal" style="--bar:linear-gradient(90deg,#3ddc84,#1d7a4a)">
@@ -1343,7 +1343,7 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
     <h2>讓 AI，<span class="grad-fire">幫上你的 CAD 工作。</span></h2>
     <p class="lead"><span>選好方案，線上付款，</span><span>課程已經正式上架開通。</span></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#offer">查看方案，立即報名 🎁</a>
+      <a class="btn btn-primary" href="#offer">查看方案，立即購買 🎁</a>
       <a class="btn btn-ghost" href="AI幫你做_課程大綱與主題介紹.pdf" data-dl>⬇ 下載課程大綱 PDF</a>
       <a class="btn btn-ghost" href="AI幫你做_課前準備.pdf" data-dl="prep">⬇ 下載課前準備 PDF</a>
     </div>
@@ -1363,7 +1363,7 @@ a.ri.bonus{color:inherit;text-decoration:none;border-style:dashed;border-color:r
 
 <div class="mbar">
   <div class="p" id="mbarP">耶誕優惠線上課程<b>NT$2,400 起</b></div>
-  <a class="btn btn-primary" href="#offer">立即報名</a>
+  <a class="btn btn-primary" href="#offer">立即購買</a>
 </div>
 
 <!-- ===== 面板 ===== -->
@@ -2084,7 +2084,7 @@ function pad2(v){return (v<10?'0':'')+v}
 function cdTick(){
   var ms=XEND-Date.now();
   if(ms<=0){
-    [].forEach.call(cdEls,function(el){el.classList.add('ended');var t=el.querySelector('.t');if(t)t.textContent='🎄 耶誕優惠已結束';var p=el.querySelector('.p');if(p)p.textContent='課程照常開放報名，歡迎選擇方案或用 LINE@ 詢問。'});
+    [].forEach.call(cdEls,function(el){el.classList.add('ended');var t=el.querySelector('.t');if(t)t.textContent='🎄 耶誕優惠已結束';var p=el.querySelector('.p');if(p)p.textContent='課程照常開放購買，歡迎選擇方案或用 LINE@ 詢問。'});
     [].forEach.call(document.querySelectorAll('.xm'),function(e){e.hidden=true});
     var mp=$('mbarP');if(mp)mp.innerHTML='AI 幫你做線上課程<b>NT$2,400 起</b>';
     return false;
